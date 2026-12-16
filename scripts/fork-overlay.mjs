@@ -22,8 +22,8 @@ function patch(file, pattern, replacement) {
 
 patch(
   'scripts/prebuild.mjs',
-  /function clashMeta\(\) \{[\s\S]*?\n\}/,
-  'function clashMeta() {\n  return ninjaKernel(platform, arch, SIDECAR_HOST)\n}',
+  /(function (?:clashMeta|mihomo)\(\) \{)[\s\S]*?\n\}/,
+  '$1\n  return ninjaKernel(platform, arch, SIDECAR_HOST)\n}',
 )
 patch(
   'scripts/prebuild.mjs',
